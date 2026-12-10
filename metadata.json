@@ -1,0 +1,10 @@
+{
+  "name": "Kaladarshan",
+  "description": "Handmade Indian handicrafts marketplace connecting discerning buyers directly with verified master artisans, craft stories, and verified provenance.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
