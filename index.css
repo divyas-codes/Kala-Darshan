@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F6EFE3;
+    color: #3B2A20;
+  }
+
+  html.dark {
+    background-color: #1A1411;
+    color: #F3EAE0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Handloom-inspired woven textile hairline motif */
+.handloom-border {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(194, 100, 63, 0.38) 0px,
+    rgba(194, 100, 63, 0.38) 6px,
+    transparent 6px,
+    transparent 10px,
+    rgba(138, 154, 123, 0.42) 10px,
+    rgba(138, 154, 123, 0.42) 16px,
+    transparent 16px,
+    transparent 20px,
+    rgba(201, 162, 39, 0.38) 20px,
+    rgba(201, 162, 39, 0.38) 22px,
+    transparent 22px,
+    transparent 26px
+  );
+  height: 2px;
+}
+
+/* Subtle linen weave canvas texture */
+.linen-texture {
+  background-image:
+    radial-gradient(rgba(59, 42, 32, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(194, 100, 63, 0.025) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+html.dark .linen-texture {
+  background-image:
+    radial-gradient(rgba(246, 239, 227, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(201, 162, 39, 0.025) 1px, transparent 0);
+}
+
+/* Gentle settling transition utility */
+.craft-transition {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+  transition-duration: 350ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
